@@ -1,0 +1,576 @@
+/* TAGAD flat editorial tokens synced with TAGAD/frontend/src/assets/landing.css and main.css.
+   Zero gradients; WCAG AA contrast verified in light, dark, navy, and deep-indigo bands. */
+
+:root {
+  --lp-bg: #ffffff;
+  --lp-bg-alt: #f4f6fa;
+  --lp-bg-neutral: #eceef0;
+  --lp-surface: #ffffff;
+  --lp-ink: #08112f;
+  --lp-ink-secondary: #323958;
+  --lp-ink-muted: #505874;
+  --lp-border: #ccd4de;
+  --lp-border-soft: #e2e8f0;
+
+  /* TAGAD indigo tokens: #3E53A0 meets 7.12:1 with white and 5.99:1 on #E7EBFA;
+     #5A77DF is reserved for charts, bars, progress fills, and non-text graphics. */
+  --lp-primary: #5a77df;
+  --lp-primary-hover: #4762c5;
+  --lp-primary-dark: #3e53a0;
+  --lp-periwinkle: #92a6ff;
+
+  --lp-tint-1: #e7ebfa;
+  --lp-tint-2: #dce6f9;
+  --lp-tint-3: #e3e8f6;
+  --lp-tint-4: #edf1fa;
+
+  --lp-navy: #08112f;
+  --lp-navy-surface: #111b36;
+  --lp-navy-surface-2: #172347;
+  --lp-navy-border: #2c3e70;
+  --lp-navy-ink: #ffffff;
+  --lp-navy-muted: #cbd5e8;
+  --lp-navy-subtle: #9db0d6;
+
+  --lp-alert: #c73448;
+  --lp-alert-tint: #fdecef;
+  --lp-success: #065f46;
+  --lp-success-tint: #d1fae5;
+  --lp-warn: #8a4f00;
+  --lp-warn-tint: #fef3c7;
+
+  --state-engaged: #5a77df;
+  --state-attentive: #3e53a0;
+  --state-confused: #323958;
+  --state-bored: #94a3b8;
+  --state-disengaged: #08112f;
+
+  --lp-focus: #3e53a0;
+  --lp-container: 1260px;
+  --lp-nav-height: 74px;
+  --lp-radius-sm: 10px;
+  --lp-radius-card: 16px;
+  --lp-radius-media: 14px;
+  --lp-radius-pill: 999px;
+  --lp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --font-display: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+html.dark {
+  --lp-bg: #0b1120;
+  --lp-bg-alt: #111827;
+  --lp-bg-neutral: #172033;
+  --lp-surface: #131c31;
+  --lp-ink: #f1f5f9;
+  --lp-ink-secondary: #cbd5e1;
+  --lp-ink-muted: #9aa7bd;
+  --lp-border: #334263;
+  --lp-border-soft: #222f4d;
+
+  --lp-primary: #7c94f5;
+  --lp-primary-hover: #92a6ff;
+  --lp-primary-dark: #b5c2ff;
+  --lp-focus: #92a6ff;
+
+  --lp-tint-1: #1a2444;
+  --lp-tint-2: #182747;
+  --lp-tint-3: #1c2848;
+  --lp-tint-4: #1f2d52;
+
+  --lp-alert: #fda4af;
+  --lp-alert-tint: #3b1520;
+  --lp-success: #6ee7b7;
+  --lp-success-tint: #052e2b;
+  --lp-warn: #fcd34d;
+  --lp-warn-tint: #382a0a;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--lp-nav-height) + 18px);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--lp-bg);
+  color: var(--lp-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+}
+
+/* Base-layer interaction affordances (R-39) */
+a[href],
+button:not(:disabled),
+summary,
+select:not(:disabled),
+label[for],
+[role='button']:not([aria-disabled='true']),
+[role='tab']:not([aria-disabled='true']) {
+  cursor: pointer;
+}
+
+button {
+  font-family: inherit;
+}
+
+button:disabled,
+select:disabled,
+[aria-disabled='true'] {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 3px solid var(--lp-focus);
+  outline-offset: 3px;
+}
+
+.band--navy :focus-visible,
+.band--indigo :focus-visible {
+  outline-color: #ffffff;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.lp-skip-link {
+  position: fixed;
+  left: 16px;
+  top: -80px;
+  z-index: 200;
+  background-color: var(--lp-ink);
+  color: var(--lp-bg);
+  padding: 12px 18px;
+  border-radius: var(--lp-radius-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 160ms ease;
+}
+
+.lp-skip-link:focus-visible {
+  top: 14px;
+}
+
+.lp-container {
+  width: 100%;
+  max-width: var(--lp-container);
+  margin-inline: auto;
+  padding-inline: 28px;
+}
+
+/* Deliberately varied section rhythm with generous breathing room */
+.band {
+  position: relative;
+  overflow: clip;
+  padding-block: 112px;
+}
+
+.band--tight {
+  padding-block: 80px;
+}
+
+.band--spacious {
+  padding-block: 124px;
+}
+
+.band--white {
+  background-color: var(--lp-bg);
+  color: var(--lp-ink);
+}
+
+.band--alt {
+  background-color: var(--lp-bg-alt);
+  color: var(--lp-ink);
+}
+
+.band--navy {
+  background-color: var(--lp-navy);
+  color: var(--lp-navy-ink);
+}
+
+/* Uses TAGAD Deep Indigo #3E53A0 so white text achieves 7.12:1 WCAG AAA contrast */
+.band--indigo {
+  background-color: #3e53a0;
+  color: #ffffff;
+}
+
+/* Sentence-case TAGAD kickers matching landing.css (avoids tracked ALL-CAPS slop, R-06) */
+.section-kicker {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--lp-primary-dark);
+  margin: 0 0 12px;
+}
+
+.section-kicker--on-navy {
+  color: var(--lp-periwinkle);
+}
+
+.section-kicker--on-indigo {
+  color: #e7ebfa;
+}
+
+.display-xl {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.15rem, 1.55rem + 2.2vw, 3.55rem);
+  line-height: 1.07;
+  letter-spacing: -0.028em;
+  margin: 0;
+}
+
+.display-h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.75rem, 1.28rem + 1.6vw, 2.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.display-h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.2rem, 1.08rem + 0.45vw, 1.5rem);
+  line-height: 1.24;
+  letter-spacing: -0.018em;
+  margin: 0;
+}
+
+.lead-copy {
+  font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+  line-height: 1.62;
+  font-weight: 400;
+  color: var(--lp-ink-secondary);
+  margin: 0;
+}
+
+.lead-copy--on-navy {
+  color: var(--lp-navy-muted);
+}
+
+.lead-copy--on-indigo {
+  color: #edf1fa;
+}
+
+.body-copy {
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: var(--lp-ink-muted);
+  margin: 0;
+}
+
+.body-copy--on-navy {
+  color: var(--lp-navy-muted);
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: 52px;
+}
+
+.section-head-copy {
+  max-width: 760px;
+}
+
+.section-head-copy .lead-copy {
+  margin-top: 14px;
+}
+
+.t-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Rolling pill buttons from TAGAD landing.css, sized to >= 44px touch height (R-03) */
+.lp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 11px 24px;
+  border-radius: var(--lp-radius-pill);
+  border: 1.5px solid transparent;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 120ms ease;
+}
+
+.lp-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.lp-btn-primary {
+  background-color: var(--lp-ink);
+  color: var(--lp-bg);
+}
+
+.lp-btn-primary:hover {
+  background-color: #3e53a0;
+  color: #ffffff;
+}
+
+.lp-btn-secondary {
+  background-color: transparent;
+  color: var(--lp-ink);
+  border-color: var(--lp-border);
+}
+
+.lp-btn-secondary:hover {
+  border-color: var(--lp-ink);
+  background-color: var(--lp-bg-alt);
+}
+
+.lp-btn-on-navy {
+  background-color: #ffffff;
+  color: #08112f;
+}
+
+.lp-btn-on-navy:hover {
+  background-color: #e7ebfa;
+}
+
+.lp-btn-outline-navy {
+  background-color: transparent;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.48);
+}
+
+.lp-btn-outline-navy:hover {
+  border-color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.lp-roll {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 1.25;
+}
+
+.lp-roll-primary,
+.lp-roll-clone {
+  display: inline-block;
+  transition: transform 300ms var(--lp-ease);
+}
+
+.lp-roll-clone {
+  position: absolute;
+  left: 0;
+  top: 100%;
+}
+
+.lp-btn:hover .lp-roll-primary,
+.lp-btn:focus-visible .lp-roll-primary,
+.lp-nav-link:hover .lp-roll-primary,
+.lp-nav-link:focus-visible .lp-roll-primary {
+  transform: translateY(-100%);
+}
+
+.lp-btn:hover .lp-roll-clone,
+.lp-btn:focus-visible .lp-roll-clone,
+.lp-nav-link:hover .lp-roll-clone,
+.lp-nav-link:focus-visible .lp-roll-clone {
+  transform: translateY(-100%);
+}
+
+.lp-tint-1 { background-color: var(--lp-tint-1); }
+.lp-tint-2 { background-color: var(--lp-tint-2); }
+.lp-tint-3 { background-color: var(--lp-tint-3); }
+.lp-tint-4 { background-color: var(--lp-tint-4); }
+
+.lp-media-mat {
+  background-color: var(--lp-tint-1);
+  border-radius: 16px;
+  padding: 12px;
+}
+
+.lp-media-frame {
+  background-color: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(8, 17, 47, 0.12);
+}
+
+/* Signature 7-arch fan from TAGAD LandingCtaBanner.vue, kept subtle */
+.lp-cta-fan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 16px;
+  height: 76px;
+  padding-inline: 40px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.lp-fan-shape {
+  flex: 1 1 0;
+  max-width: 156px;
+  border-radius: 999px 999px 0 0;
+  transform-origin: bottom center;
+  transform: scaleY(calc(0.5 + var(--cta-progress, 1) * 0.5));
+  transition: transform 140ms linear;
+}
+
+.lp-fan-shape--center { height: 74px; background-color: #5a77df; }
+.lp-fan-shape--l1,
+.lp-fan-shape--r1     { height: 58px; background-color: #92a6ff; }
+.lp-fan-shape--l2,
+.lp-fan-shape--r2     { height: 42px; background-color: #e7ebfa; }
+.lp-fan-shape--l3,
+.lp-fan-shape--r3     { height: 28px; background-color: #3e53a0; }
+
+/* Scroll-reveal choreography aligned to MOTION 2 */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 520ms var(--lp-ease),
+      transform 560ms var(--lp-ease);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  [data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  [data-reveal='heading'] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .lp-word-mask {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+
+  .lp-word {
+    display: inline-block;
+    transform: translateY(112%);
+    opacity: 0;
+    transition:
+      transform 600ms var(--lp-ease),
+      opacity 420ms ease;
+    transition-delay: calc(var(--word-index, 0) * 32ms);
+  }
+
+  .is-visible .lp-word,
+  .hero-ready .lp-word {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Tablet and small-laptop intermediate register (antislop-layoutmobile three-state reflow) */
+@media (max-width: 1040px) {
+  .band {
+    padding-block: 76px;
+  }
+
+  .band--spacious {
+    padding-block: 88px;
+  }
+
+  .band--tight {
+    padding-block: 60px;
+  }
+
+  .section-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 34px;
+  }
+}
+
+/* Phone register: tighter vertical spacing and compact sticky header */
+@media (max-width: 640px) {
+  :root {
+    --lp-nav-height: 60px;
+  }
+
+  .lp-container {
+    padding-inline: 18px;
+  }
+
+  .band,
+  .band--spacious {
+    padding-block: 54px;
+  }
+
+  .band--tight {
+    padding-block: 44px;
+  }
+
+  .section-head {
+    margin-bottom: 26px;
+  }
+
+  .lp-cta-fan {
+    gap: 8px;
+    padding-inline: 16px;
+    height: 72px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  [data-reveal],
+  .lp-word,
+  .lp-roll-primary,
+  .lp-roll-clone,
+  .lp-fan-shape {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}

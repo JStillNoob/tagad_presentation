@@ -1,0 +1,20 @@
+{
+  "name": "tagad-research-presentation",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Interactive slide-based research presentation for TAGAD: Enhancing Classroom Engagement through Real-Time Monitoring Using YOLO, MediaPipe, and Support Vector Machine.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "chart.js": "^4.4.7",
+    "vue": "^3.4.38"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.1.4",
+    "vite": "^5.4.11"
+  }
+}
