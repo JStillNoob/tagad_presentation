@@ -1,11 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue'
-import {
-  OTHER_METHODS,
-  SPIRAL_CYCLES,
-  SPIRAL_PHASES,
-  TECH_STACK_GROUPS,
-} from '../data/researchData'
+import { OTHER_METHODS, SPIRAL_CYCLES, TECH_STACK_GROUPS } from '../data/researchData'
 
 const activeIdx = ref(4)
 const activeCycle = computed(() => SPIRAL_CYCLES[activeIdx.value])
@@ -28,38 +23,20 @@ function onTabKeydown(e, idx) {
 </script>
 
 <template>
+  <!-- Clean Spiral cycle tabs (no duplicated snippet walls) + Tech Stack table + 3-column Other Methods -->
   <section id="methods" class="band band--navy">
     <div class="lp-container">
-      <!-- Block 1: Spiral Model & Cycles -->
       <div class="section-head" data-reveal>
         <div class="section-head-copy">
           <p class="section-kicker section-kicker--on-navy">05 · Research Methods</p>
-          <h2 class="display-h2">How We Built TAGAD: Spiral Model</h2>
+          <h2 class="display-h2">Spiral engineering, open-source stack, and structured validation.</h2>
           <p class="lead-copy lead-copy--on-navy">
-            We built TAGAD in repeated cycles using the Spiral Model: Planning, Risk Analysis, Development, and Evaluation.
+            Built over ~10 months via the Boehm Spiral Model [24] (Planning, Risk Analysis, Development, Evaluation). Select any cycle below to inspect its risk and fix.
           </p>
         </div>
-
-        <div class="takeaway-box takeaway-box--navy" aria-label="Key takeaway">
-          <span class="takeaway-num t-num">5 Cycles</span>
-          <span class="takeaway-copy">Each cycle fixed a real problem we found during testing.</span>
-        </div>
       </div>
 
-      <!-- Four Spiral Phases -->
-      <div class="phases-strip" data-reveal>
-        <div
-          v-for="(phase, idx) in SPIRAL_PHASES"
-          :key="phase.num"
-          :class="['phase-col', { 'phase-col--sep': idx > 0 }]"
-        >
-          <span class="phase-num t-num">{{ phase.num }}</span>
-          <h3>{{ phase.name }}</h3>
-          <p>{{ phase.desc }}</p>
-        </div>
-      </div>
-
-      <!-- Interactive 5-Cycle Inspector -->
+      <!-- A. Spiral Methodology -->
       <div class="timeline-grid" role="tablist" aria-label="Spiral development cycles" data-reveal>
         <button
           v-for="(c, idx) in SPIRAL_CYCLES"
@@ -85,37 +62,25 @@ function onTabKeydown(e, idx) {
 
         <div class="insp-grid">
           <div class="insp-cell">
-            <span class="cell-lbl cell-lbl--risk">Problem found</span>
-            <p>{{ activeCycle.problem }}</p>
+            <span class="cell-lbl cell-lbl--risk">Risk identified</span>
+            <p>{{ activeCycle.risk }}</p>
           </div>
           <div class="insp-cell insp-cell--sep">
-            <span class="cell-lbl cell-lbl--fix">What we changed</span>
-            <p>{{ activeCycle.change }}</p>
+            <span class="cell-lbl cell-lbl--fix">Engineering action</span>
+            <p>{{ activeCycle.fix }}</p>
           </div>
           <div class="insp-cell insp-cell--sep">
-            <span class="cell-lbl cell-lbl--out">Result</span>
-            <p>{{ activeCycle.result }}</p>
+            <span class="cell-lbl cell-lbl--out">Measured result</span>
+            <p>{{ activeCycle.outcome }}</p>
           </div>
         </div>
       </div>
 
-      <details class="speaker-notes speaker-notes--navy" data-reveal>
-        <summary>Speaker notes · Spiral Model</summary>
-        <p>
-          We chose the Spiral Model because our project combines cameras, machine learning, and a web app, so we had to test and fix risks every round. You can click any cycle to see what changed: we retrained our head detector on SCUT-HEAD A+B, dropped DAiSEE when it scored 24.39%, fixed near-duplicate leakage with 5-fold grouped cross-validation, added 20 facial blendshapes, and finally added DIPSER in-person data so Engaged recall jumped from 3.80% to 56.90%.
-        </p>
-      </details>
-
-      <!-- Block 2: Tech Stack -->
+      <!-- B. Tech Stack -->
       <div class="stack-block" data-reveal style="--reveal-delay: 90ms">
         <div class="block-head">
-          <div>
-            <span class="sub-kicker">Technology Stack</span>
-            <h3 class="display-h3 block-title">Tools and Hardware We Used</h3>
-          </div>
-          <div class="takeaway-pill takeaway-pill--navy">
-            <strong>3 VIGI C440I cameras + RTX 4050 GPU</strong> · Open-source web and ML stack
-          </div>
+          <h3 class="display-h3 block-title">Technology stack &amp; edge hardware</h3>
+          <span class="block-meta">Tables 4 &amp; 5 · 100% open-source software</span>
         </div>
 
         <div class="table-scroll" tabindex="0" role="region" aria-label="TAGAD technology stack">
@@ -123,8 +88,8 @@ function onTabKeydown(e, idx) {
             <thead>
               <tr>
                 <th scope="col" class="col-cat">Layer</th>
-                <th scope="col" class="col-tools">Tools &amp; Hardware</th>
-                <th scope="col">What It Does</th>
+                <th scope="col" class="col-tools">Tools &amp; Platforms</th>
+                <th scope="col">Role in System</th>
               </tr>
             </thead>
             <tbody>
@@ -136,25 +101,12 @@ function onTabKeydown(e, idx) {
             </tbody>
           </table>
         </div>
-
-        <details class="speaker-notes speaker-notes--navy">
-          <summary>Speaker notes · Tech Stack</summary>
-          <p>
-            The frontend uses Vue 3, Tailwind CSS, and Chart.js so teachers only need a regular browser. The backend runs on Django 5.2, Channels, Redis, and PostgreSQL to sync slides and store numeric counts only. For computer vision, we use YOLOv11n, MediaPipe, and scikit-learn SVM running locally on an RTX 4050 GPU with three VIGI C440I classroom cameras.
-          </p>
-        </details>
       </div>
 
-      <!-- Block 3: Other Methods -->
+      <!-- C. Other Methods -->
       <div class="other-block" data-reveal style="--reveal-delay: 120ms">
         <div class="block-head">
-          <div>
-            <span class="sub-kicker">Survey, Design, and Testing</span>
-            <h3 class="display-h3 block-title">Other Research Methods</h3>
-          </div>
-          <div class="takeaway-pill takeaway-pill--navy">
-            <strong>16/16 objective tests</strong> · 95% Alpha · 93.75% Beta · 5.00/5.00 UAT
-          </div>
+          <h3 class="display-h3 block-title">Data gathering, design &amp; evaluation methods</h3>
         </div>
 
         <div class="other-triad">
@@ -170,88 +122,12 @@ function onTabKeydown(e, idx) {
             </ul>
           </article>
         </div>
-
-        <details class="speaker-notes speaker-notes--navy">
-          <summary>Speaker notes · Survey, Design, and Testing</summary>
-          <p>
-            From February to June 2026, we surveyed 20 teachers and 22 students to confirm the classroom problem. We followed our requirements and design diagrams from the paper—including the IPO model, Use Case diagram, database ERD, and 3-tier architecture. For testing, we passed 16 out of 16 objective tests, scored 95% in Alpha, 93.75% in Beta, 5.00 out of 5.00 in User Acceptance, and checked our models with 5-fold grouped cross-validation.
-          </p>
-        </details>
       </div>
     </div>
   </section>
 </template>
 
 <style scoped>
-.takeaway-box--navy {
-  background-color: #111b36;
-  border: 1px solid #2c3e70;
-  border-left: 3px solid #92a6ff;
-  border-radius: 10px;
-  padding: 16px 20px;
-  max-width: 340px;
-  flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.takeaway-num {
-  font-family: var(--font-display);
-  font-size: 1.45rem;
-  font-weight: 700;
-  line-height: 1.1;
-  color: #ffffff;
-}
-
-.takeaway-copy {
-  font-size: 0.85rem;
-  line-height: 1.48;
-  color: #cbd5e8;
-}
-
-.phases-strip {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1px solid #2c3e70;
-  border-bottom: 1px solid #2c3e70;
-  padding-block: 20px;
-  margin-bottom: 28px;
-}
-
-.phase-col {
-  padding-right: 18px;
-}
-
-.phase-col--sep {
-  padding-left: 20px;
-  border-left: 1px solid #2c3e70;
-}
-
-.phase-num {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: #92a6ff;
-  margin-bottom: 4px;
-}
-
-.phase-col h3 {
-  font-family: var(--font-display);
-  font-size: 1.02rem;
-  font-weight: 600;
-  color: #ffffff;
-  margin: 0 0 4px;
-}
-
-.phase-col p {
-  font-size: 0.84rem;
-  line-height: 1.5;
-  color: #cbd5e8;
-  margin: 0;
-}
-
 .timeline-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -332,7 +208,7 @@ function onTabKeydown(e, idx) {
 
 .insp-head h3 {
   font-family: var(--font-display);
-  font-size: 1.24rem;
+  font-size: 1.28rem;
   font-weight: 600;
   color: #ffffff;
   margin: 0;
@@ -368,51 +244,36 @@ function onTabKeydown(e, idx) {
 .cell-lbl--out  { color: #6ee7b7; }
 
 .insp-cell p {
-  font-size: 0.91rem;
-  line-height: 1.58;
+  font-size: 0.9rem;
+  line-height: 1.6;
   color: #cbd5e8;
   margin: 0;
 }
 
 .stack-block,
 .other-block {
-  margin-top: 60px;
+  margin-top: 64px;
   padding-top: 44px;
   border-top: 1px solid #2c3e70;
 }
 
 .block-head {
   display: flex;
-  align-items: flex-end;
+  align-items: baseline;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 14px 20px;
+  gap: 12px;
   margin-bottom: 22px;
-}
-
-.sub-kicker {
-  display: block;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: #92a6ff;
-  margin-bottom: 6px;
 }
 
 .block-title {
   color: #ffffff;
 }
 
-.takeaway-pill--navy {
-  background-color: #111b36;
-  border: 1px solid #2c3e70;
-  border-radius: 8px;
-  padding: 10px 14px;
+.block-meta {
   font-size: 0.84rem;
+  font-weight: 500;
   color: #cbd5e8;
-}
-
-.takeaway-pill--navy strong {
-  color: #ffffff;
 }
 
 .table-scroll {
@@ -455,7 +316,7 @@ function onTabKeydown(e, idx) {
 }
 
 .col-tools {
-  width: 36%;
+  width: 34%;
   font-weight: 600;
   color: #e7ebfa !important;
 }
@@ -467,7 +328,7 @@ function onTabKeydown(e, idx) {
 }
 
 .other-col {
-  padding: 24px 28px 0 0;
+  padding: 26px 28px 0 0;
 }
 
 .other-col--sep {
@@ -486,7 +347,7 @@ function onTabKeydown(e, idx) {
 
 .other-col h4 {
   font-family: var(--font-display);
-  font-size: 1.14rem;
+  font-size: 1.16rem;
   font-weight: 600;
   color: #ffffff;
   margin: 0 0 12px;
@@ -501,72 +362,12 @@ function onTabKeydown(e, idx) {
 }
 
 .other-col li {
-  font-size: 0.89rem;
+  font-size: 0.88rem;
   line-height: 1.58;
   color: #cbd5e8;
 }
 
-/* Collapsible Speaker Notes */
-.speaker-notes--navy {
-  margin-top: 20px;
-  border: 1px solid #2c3e70;
-  border-radius: 10px;
-  background-color: #111b36;
-}
-
-.speaker-notes--navy summary {
-  padding: 12px 16px;
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: #92a6ff;
-  list-style: none;
-}
-
-.speaker-notes--navy summary::-webkit-details-marker {
-  display: none;
-}
-
-.speaker-notes--navy summary::before {
-  content: '+';
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  margin-right: 10px;
-  border-radius: 4px;
-  background-color: #172347;
-  color: #ffffff;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-}
-
-.speaker-notes--navy[open] summary::before {
-  content: '−';
-}
-
-.speaker-notes--navy p {
-  margin: 0;
-  padding: 0 16px 14px 46px;
-  font-size: 0.88rem;
-  line-height: 1.62;
-  color: #cbd5e8;
-}
-
 @media (max-width: 1080px) {
-  .phases-strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 20px;
-  }
-
-  .phase-col--sep {
-    padding-left: 0;
-    border-left: none;
-  }
-
   .timeline-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -587,7 +388,6 @@ function onTabKeydown(e, idx) {
 }
 
 @media (max-width: 720px) {
-  .phases-strip,
   .timeline-grid,
   .insp-grid {
     grid-template-columns: 1fr;
