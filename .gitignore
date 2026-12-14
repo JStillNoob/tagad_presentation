@@ -25,6 +25,9 @@ pnpm-debug.log*
 .agents/
 .antislop-pixel/
 
+# Research paper PDFs (local reference only)
+ACM_Alegado_Mizal_Lloren_final*.pdf
+
 # Editor & OS files
 .vscode/*
 !.vscode/extensions.json
