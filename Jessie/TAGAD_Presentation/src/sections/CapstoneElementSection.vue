@@ -8,7 +8,7 @@ const props = defineProps({
   isDark: { type: Boolean, default: false },
 })
 
-const activeStageIdx = ref(4)
+const activeStageIdx = ref(3)
 const benchTab = ref(0)
 const visualIdx = ref(0)
 const imgError = ref(false)
@@ -30,34 +30,27 @@ const pipelineStages = [
   },
   {
     num: '03',
-    name: 'Tracking ID',
-    sub: 'Temporary ID',
-    role: 'Assigns a short-term track ID to follow each detected head across consecutive frames.',
-    note: 'Used only for short movement windows—no student names or face recognition.',
-  },
-  {
-    num: '04',
     name: 'MediaPipe',
     sub: '25 face features',
     role: 'Extracts 5 head-pose/eye-gaze angles and 20 facial blendshapes (pretrained model).',
     note: 'Converts faces into anonymous numbers; blocked or steep side faces stay Unclassified.',
   },
   {
-    num: '05',
+    num: '04',
     name: 'Rich State SVM',
     sub: 'RBF-SVM (C=10)',
     role: 'Classifies each valid face into Engaged, Confused, Bored, LookingAway, or Drowsy.',
     note: 'LookingAway and Drowsy are grouped and displayed as Disengaged.',
   },
   {
-    num: '06',
+    num: '05',
     name: 'Attention SVM',
     sub: 'Engaged only · 10 s',
     role: 'Runs only when a student is classified as Engaged, checking 10 rolling temporal features (~10 s).',
     note: 'Separates active Engaged (higher attention) from passive Attentive (lower attention).',
   },
   {
-    num: '07',
+    num: '06',
     name: 'Slide Dashboard',
     sub: 'Per-slide counts',
     role: 'Aggregates the five states under the active presentation slide and alerts if disengagement exceeds 50%.',
@@ -370,13 +363,13 @@ const perStateOptions = computed(() => ({
         </div>
       </div>
 
-      <!-- PART 1: INTERACTIVE 7-STAGE ML PIPELINE -->
+      <!-- PART 1: INTERACTIVE 6-STAGE ML PIPELINE -->
       <div class="block-label-row" data-reveal>
         <span class="spec-kicker">Part 1 · Real-Time Inference Pipeline (Trained Before Class)</span>
         <span class="block-hint">Select any stage to inspect what happens</span>
       </div>
 
-      <div class="pipe-rail" role="tablist" aria-label="Seven-stage machine learning pipeline" data-reveal>
+      <div class="pipe-rail" role="tablist" aria-label="Six-stage machine learning pipeline" data-reveal>
         <button
           v-for="(st, idx) in pipelineStages"
           :key="st.num"
@@ -548,12 +541,12 @@ const perStateOptions = computed(() => ({
         </div>
       </div>
 
-      <!-- PART 4: DEDICATED EVALUATION CHARTS & LIMITATIONS -->
+      <!-- PART 4: DEDICATED EVALUATION CHARTS -->
       <div class="ml-section" data-reveal>
         <div class="viz-head">
           <div>
             <span class="spec-kicker">Part 4 · Model Evaluation &amp; System Output</span>
-            <h3 class="display-h3">Per-Model Test Breakdown and Honest Limitations</h3>
+            <h3 class="display-h3">Per-Model Test Breakdown</h3>
           </div>
 
           <div class="viz-tabs" role="tablist" aria-label="Model benchmark tabs">
@@ -697,16 +690,6 @@ const perStateOptions = computed(() => ({
             </p>
           </div>
         </div>
-
-        <!-- Honest Limitations Strip -->
-        <div class="limits-strip" role="note" aria-label="Known model limitations">
-          <span class="limits-tag">Known Limitations</span>
-          <ul class="limits-items">
-            <li>Live classroom accuracy is not yet measured against human-rated ground truth.</li>
-            <li>In-person accuracy is <strong>53.70%</strong> on harder classroom footage.</li>
-            <li>Far or steep side-angle faces are harder for MediaPipe to read and stay Unclassified.</li>
-          </ul>
-        </div>
       </div>
     </div>
   </section>
@@ -735,10 +718,10 @@ const perStateOptions = computed(() => ({
   margin-bottom: 4px;
 }
 
-/* Part 1: 7-Stage Pipeline Rail */
+/* Part 1: 6-Stage Pipeline Rail */
 .pipe-rail {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   border-top: 1px solid var(--lp-border);
   border-bottom: 1px solid var(--lp-border);
 }
@@ -1458,52 +1441,9 @@ const perStateOptions = computed(() => ({
   color: #505874;
 }
 
-/* Limitations Strip */
-.limits-strip {
-  margin-top: 28px;
-  padding: 18px 22px;
-  border-radius: 12px;
-  background-color: var(--lp-warn-tint);
-  border: 1px solid var(--lp-border);
-  border-left: 4px solid var(--lp-warn);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 10px 20px;
-}
-
-.limits-tag {
-  font-size: 0.76rem;
-  font-weight: 700;
-  padding: 3px 9px;
-  border-radius: 6px;
-  background-color: var(--lp-warn);
-  color: #ffffff;
-  flex-shrink: 0;
-}
-
-:global(html.dark) .limits-tag {
-  color: #0b1120;
-}
-
-.limits-items {
-  margin: 0;
-  padding-left: 18px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 24px;
-  flex: 1;
-}
-
-.limits-items li {
-  font-size: 0.86rem;
-  line-height: 1.48;
-  color: var(--lp-ink);
-}
-
 @media (max-width: 1120px) {
   .pipe-rail {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .stage-detail,
